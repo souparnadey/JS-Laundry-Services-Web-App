@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laundry Services</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Logo</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+        </ul>
+        <div class="username">Username</div>
+    </nav>
+
+    <section class="hero-section" id="home">
+        <div class="hero-left">
+            <h1>
+                Revitalize Your<br>Clothes with Expert<br><span>Laundry Services!</span>
+            </h1>
+            <p>
+                From premium dry cleaning to swift wash and fold, we<br>deliver care and convenience. Schedule a pickup and<br>rediscover the freshness of your clothes today!
+            </p>
+            <button onclick="scrollToBooking()"><span class="icon">📅</span>Book a service today!</button>
+        </div>
+        <div class="hero-right">
+            <img src="https://cdn3d.iconscout.com/3d/premium/thumb/laundry-3d-icon-png-download-8530782.png?f=webp" alt="Laundry Image">
+        </div>
+    </section>
+
+    <section class="overview-section">
+        <div class="achievements">
+            <h2>Our Achievements</h2>
+        </div>
+        <div class="service-achievements">
+            <h2 class="service-overview">15+</h2>
+            <p class="overview">Laundry Services</p>
+        </div>
+        <div class="service-achievements">
+            <h2 class="service-overview">240+</h2>
+            <p class="overview">Happy Customers</p>
+        </div>
+        <div class="service-achievements">
+            <h2 class="service-overview">2+ Yrs</h2>
+            <p class="overview">Experience</p>
+        </div>
+    </section>
+
+    <section class="booking-section" id="services">
+        <div class="service-list">
+            <h2>Our Services</h2>
+            <p>Click On The Add To Cart Button To Add The Services To Your Cart</p>
+            <div class="service-divider"></div>
+            <div class="service-item">
+                <span>
+                    <span class="service-name">👔 Dry Cleaning</span> =
+                    <span class="service-price">₹200</span>
+                </span>
+                <button id="dryCleaningBtn" onclick="toggleItem(this,'Dry Cleaning',200)">Add Item<span class="circle-icon">+</span></button>
+            </div>
+            <div class="service-item">
+                <span>
+                    <span class="service-name">🧺 Wash & Fold</span> =
+                    <span class="service-price">₹100</span>
+                </span>
+                <button id="washFoldBtn" onclick="toggleItem(this,'Wash & Fold',100)">Add Item<span class="circle-icon">+</span></button>
+            </div>
+            <div class="service-item">
+                <span>
+                    <span class="service-name"><img src="https://cdn-icons-png.flaticon.com/512/1685/1685472.png" alt="iron image" class="service-img-icon"> Ironing</span> = 
+                    <span class="service-price">₹30</span>
+                </span>
+                <button id="ironingBtn" onclick="toggleItem(this,'Ironing',30)">Add Item<span class="circle-icon">+</span></button>
+            </div>
+            <div class="service-item">
+                <span>
+                    <span class="service-name">🧴 Stain Removal</span> =
+                    <span class="service-price">₹500</span>
+                </span>
+                <button id="stainBtn" onclick="toggleItem(this,'Stain Removal',500)">Add Item<span class="circle-icon">+</span></button>
+            </div>
+            <div class="service-item">
+                <span>
+                    <span class="service-name">🧥 Leather & Suede Cleaning</span> =
+                    <span class="service-price">₹999</span>
+                </span>
+                <button id="leatherBtn" onclick="toggleItem(this,'Leather & Suede Cleaning',999)">Add Item<span class="circle-icon">+</span></button>
+            </div>
+            <div class="service-item">
+                <span>
+                    <span class="service-name">👗 Wedding Dress Cleaning</span> =
+                    <span class="service-price">₹2800</span>
+                </span>
+                <button id="weddingBtn" onclick="toggleItem(this,'Wedding Dress Cleaning',2800)">Add Item<span class="circle-icon">+</span></button>
+            </div>
+            <div class="service-divider"></div>
+            <div class="service-message">
+                <div class="service-icon">i</div>
+                <p>Add the items to the cart and book now</p>
+            </div>
+        </div>
+
+        <div class="card right">
+        <div class="right-top">
+            <h3>Added Items</h3>
+            <div class="table-head">
+                <span>S.No</span>
+                <span>Service Name</span>
+                <span>Price</span>
+            </div>
+            <div id="empty">
+                <div class="empty-icon">i</div>
+                <p class="empty-title">No Items Added</p>
+                <p class="empty-text">Add items to the cart from the services bar</p>
+            </div>
+            <div id="cart"></div>
+            <div class="bottom-total">
+                <div class="total-divider"></div>
+                <div class="total">
+                    <span>Total Amount</span>
+                    <span>₹ <span id="total">0</span></span>
+                </div>
+            </div>
+        </div>
+        <div class="booking-box">
+            <div class="form">
+                <h4>Book Now</h4>
+                <form>
+                    <h5>Full Name</h5>
+                    <input type="text" id="fullname" placeholder="Full Name" required>
+                    <div class="input-row">
+                        <div>
+                            <h5>Email ID</h5>
+                            <input type="email" id="email" placeholder="Email ID" required>
+                        </div>
+                        <div>
+                            <h5>Phone Number</h5>
+                            <input type="text" id="phone" placeholder="Phone Number" required>
+                        </div>
+                    </div>
+                </form>
+                <button type="button" class="book-btn" onclick="bookNow()">Book Now</button>
+                <div id="warning-msg">
+                    <span class="warning-icon">i</span>
+                    <span>Add the items to the cart to book</span>
+                </div>
+                <p id="message"></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="quality-section" id="about">
+        <div class="quality-box">
+            <img src="https://static.vecteezy.com/system/resources/previews/035/690/412/non_2x/laundry-icon-with-washing-machine-and-clothes-basket-vector.jpg" alt="laundry service image">
+            <h3>Premium Services</h3>
+            <p>Elevate your wardrobe with our meticulous dry cleaning, ensuring garments look and feel as good as new.</p>
+        </div>
+        <div class="quality-box">
+            <img src="https://cdn-icons-png.flaticon.com/512/490/490341.png" alt="quick support image">
+            <h3>Quick Support</h3>
+            <p>We're comitted to providing prompt solutions to ensure your experience in smooth and wavy-free.</p>
+        </div>
+        <div class="quality-box">
+            <img src="https://img.icons8.com/external-outline-design-circle/1200/external-Safe-Delivery-e-commerce-outline-design-circle.jpg" alt="delivery image">
+            <h3>Hassle Free Delivery</h3>
+            <p>Enjoy seamless service with our convenient pickup and delivery options, tailored to your schedule.</p>
+        </div>
+        <div class="quality-box">
+            <img src="https://thumbs.dreamstime.com/b/basic-cmyk-135994114.jpg" alt="affordable price image">
+            <h3>Affordable Prices</h3>
+            <p>Experience exceptional care without breaking the bank - our affordable prices make laundry day stress-free.</p>
+        </div>
+    </section>
+
+    <section class="newsletter-section">
+    <div class="newsletter-content">
+        <div class="newsletter-text">
+            <h2>Subscribe to our newsletter.</h2>
+        </div>
+        <div class="newsletter-form">
+            <div class="newsletter-fields">
+                <input type="text" placeholder="Full Name">
+                <input type="email" placeholder="Email">
+            </div>
+            <button>Subscribe</button>
+        </div>
+    </div>
+    </section>
+
+    <footer class="footer" id="contact">
+        <div>
+            <h2>Logo</h2>
+            <h4 id="about">About us</h4>
+            <p>Lorem ipsum Dolor Sit Amet <br>Consectetur. Sed At Congue.</p>
+        </div>
+        <div>
+            <h3>Important Links</h3>
+            <p>About Us</p>
+            <p>Contact Us</p>
+            <p>Privacy Policy</p>
+            <p>Terms of Use</p>
+            <p>Refund Policy</p>
+        </div>
+        <div>
+            <h3>Contact</h3>
+            <p>mail@site.com</p>
+            <p>+91 91234 56780</p>
+        </div>
+        <div class="follow-us">
+            <h3>Follow Us</h3>
+            <div class="follow-icons">
+                <ion-icon name="logo-instagram"></ion-icon>
+                <ion-icon name="logo-facebook"></ion-icon>
+                <ion-icon name="logo-twitter"></ion-icon>
+                <ion-icon name="logo-youtube"></ion-icon>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="script.js"></script>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</body>
+</html>
